@@ -1,5 +1,10 @@
 @import "tailwindcss";
-
+html {
+  scroll-behavior: smooth;
+}
+body{
+      font-family: "Inter", sans-serif;
+}
 :root {
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
@@ -9,6 +14,8 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  --main-padding: calc(1rem + 0.7vw);
 }
 
 @theme {
@@ -19,17 +26,86 @@
   --color-white: whitesmoke;
   --color-transparent: transparent;
   --color-darkGrey: #c7c7c7;
+
+  --padding-main: calc(0.8rem + 1vw);
+  --margin-main: calc(0.8rem + 1vw);
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1000px;
+}
+@media (min-width: 1000px) {
+  :root {
+    --padding-main: calc(4rem + 5vw);
+    --margin-main: calc(4rem + 5vw);
+  }
+}
+@layer {
+  .hamburger div {
+    @apply h-[3px] w-[calc(1rem+1vw)] bg-black m-[3px] rounded-2xl;
+  }
+  ul li {
+    @apply px-[calc(.9rem+.8vw)];
+  }
+}
+nav{
+  transition: opacity .3s ease-in-out;
+}
+nav ul.show {
+  top: 0;
 }
 
-@media (prefers-color-scheme: light) {
+/* .hero-bg {
+  background: url("./src/images/cleaning-instruments.webp") no-repeat center;
+  background-size: 100%;
+  transition: background-size 1s ease-in; 
+} */
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  background: url("./src/images/cleaning-instruments.webp") no-repeat center/cover;
+  transition: transform .6s ease;
+  z-index: 0;
+}
+
+.hero {
+  background: rgba(255, 255, 255, 0.164);
+  height: 100%;
+  background: rgba(255, 255, 255, 0.37);
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+}
+.hero h1{
+  transition:  transform .3s ease-in-out;
+}
+.describe{
+  transition: transform .3s ease-in-out;
+}
+
+.exit {
+  transition: transform 0.2s ease-out;
+}
+.reveal {
+  transition: transform 0.2s ease-out;
+  position: absolute;
+  top: 0%;
+  left: 0%;
+  transform: translate(0%, 200%);
+}
+nav ul li .exit {
+  transition: transform 0.3s ease-out;
+}
+nav ul li .reveal {
+  transition: transform 0.3s ease-out;
+    transform: translate(0%, 80%);
+}
+
+@media (prefers-color-scheme: dark) {
   :root {
     color: #213547;
     background-color: #ffffff;
   }
-  a:hover {
-    color: #747bff;
-  }
-  button {
+
+  /* button {
     background-color: #f9f9f9;
-  }
+  } */
 }
