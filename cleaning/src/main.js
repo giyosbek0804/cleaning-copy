@@ -4,6 +4,12 @@ let hamburger = nav.querySelector(".hamburger");
 
 hamburger.addEventListener("click", () => {
     ul.classList.toggle("show");
+    if (ul.classList.contains("show")) {
+        document.querySelector("body").style.overflow = "hidden"
+    }
+    else {
+        document.querySelector("body").style.overflow = "visible"
+    }
 })
 
 function item(button, child, reveal) {
@@ -16,10 +22,12 @@ function item(button, child, reveal) {
         reveal.style.transform = "translateY(200%)";
     })
 }
-let button = document.querySelector(".flip");
-let child = button.querySelector(".exit");
-let reveal = button.querySelector(".reveal")
-item(button, child, reveal);
+let button = document.querySelectorAll(".flip");
+button.forEach(e => {
+    let child = e.querySelector(".exit");
+    let reveal = e.querySelector(".reveal")
+    item(e, child, reveal);
+})
 
 let li = document.querySelectorAll("nav li");
 li.forEach(e => {
@@ -51,3 +59,22 @@ document.addEventListener("DOMContentLoaded", () => {
         text.style.transform = "scale(1)";
     });
 });
+let slideInL = document.querySelectorAll(".slide-in-l");
+let slideInR = document.querySelectorAll(".slide-in-r");
+let flipOver = document.querySelectorAll(".flip-over");
+let fadeIn = document.querySelectorAll(".fade-in");
+
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");  
+            observer.unobserve(entry.target);      
+        }
+    });
+}, {
+    threshold: 0.5 
+});
+
+// observe all
+[...slideInL, ...slideInR, ...flipOver, ...fadeIn].forEach(el => observer.observe(el));
