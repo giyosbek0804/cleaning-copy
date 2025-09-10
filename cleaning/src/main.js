@@ -61,13 +61,18 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 let slideInL = document.querySelectorAll(".slide-in-l");
 let slideInR = document.querySelectorAll(".slide-in-r");
+let slideOutL = document.querySelectorAll(".slide-out-l");
+let slideOutR = document.querySelectorAll(".slide-out-r");
+let slideUp = document.querySelectorAll(".slide-up");
 let flipOver = document.querySelectorAll(".flip-over");
 let fadeIn = document.querySelectorAll(".fade-in");
 let trigger = document.querySelectorAll(".wave");
 
 
+
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
+        
         if (entry.isIntersecting) {
             entry.target.classList.add("visible");
 
@@ -76,13 +81,15 @@ const observer = new IntersectionObserver((entries) => {
                 observer.unobserve(entry.target);
             }, 5000);
         }
+        
+        
     });
 }, {
     threshold: 0.15
 });
 
 // observe all
-[...slideInL, ...slideInR, ...flipOver, ...fadeIn, ...trigger].forEach(el => observer.observe(el));
+[...slideInL, ...slideInR, ...flipOver, ...fadeIn, ...trigger, ...slideUp, ...slideOutL, ...slideOutR].forEach(el => observer.observe(el));
 
 
 
@@ -171,7 +178,7 @@ window.addEventListener("resize", rearrange);
 
 
 
-let slides = [
+let slides1 = [
     {
         img: "./src/images/guy1.webp",
         text: '“Clean Office, Happy Team! We’ve received nothing but compliments from both staff and clients on how clean and organized our office. It’s made such a difference in our workplace morale.”',
@@ -265,14 +272,27 @@ let slides = [
 // slice(3)
 
 
-let slides1 = document.querySelector(".slides1");
-let slides2 = document.querySelector(".slides2");
-let prev = document.querySelector(".prev");
-let next = document.querySelector(".next");
-console.log(slides1);
+// let first = document.querySelector(".first");
 
-next.addEventListener("click", () => {
-    console.log("next");
+let hoverDiv = document.querySelectorAll(".hoverDiv");
+hoverDiv.forEach(e => {
+    let darkArrow = e.querySelector(".darkArrow");
+    let whiteArrow = e.querySelector(".whiteArrow");
+    e.addEventListener("mouseover", () => {
+        darkArrow.classList.toggle("hovered");
+        whiteArrow.classList.toggle("hovered");
+    })
     
 })
-console.log("no");
+
+
+let question = document.querySelectorAll(".question");
+question.forEach(e => {
+    let rotateMinus = e.querySelector(".rotate");
+    let detail = e.querySelector(".detail");
+    e.addEventListener("click", () => {
+        rotateMinus.style.transform = rotateMinus.style.transform === "rotate(-90deg)" ? "rotate(0deg)" : "rotate(-90deg)";
+        detail.style.maxHeight = detail.style.maxHeight ? null : detail.scrollHeight + "px";
+        detail.classList.toggle("pt-[calc(.8rem+.8rem)]");
+    })
+})

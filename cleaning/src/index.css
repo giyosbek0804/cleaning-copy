@@ -25,7 +25,7 @@ body {
   --color-lightgrey: #e7e7e9;
   --color-black: #050505;
   --color-white: white;
-  --color-whiteSmoke:whitesmoke;
+  --color-whiteSmoke: whitesmoke;
   --color-transparent: transparent;
   --color-darkGrey: #c7c7c7;
 
@@ -35,6 +35,8 @@ body {
   --breakpoint-sm: 480px;
   --breakpoint-md: 768px;
   --breakpoint-lg: 1000px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-3xl:1600px;
 }
 @media (min-width: 1000px) {
   :root {
@@ -64,18 +66,40 @@ body {
   .numbers p:first-child {
     @apply text-[clamp(5rem,7vw,10rem)] p-0 m-0  leading-tight;
   }
+  .numbers p:last-child{
+    @apply text-[clamp(1.1rem,2vw,2.3rem)];
+  }
 
   details summary {
     @apply list-none;
   }
 
-  .process p { 
+  .process p {
     @apply py-[calc(.5rem+.5vw)];
   }
-.corousel div div{
-  @apply rounded-[50px] bg-white ;
-}
+  .corousel div div {
+    @apply rounded-[50px];
+  }
+  .question{
+    @apply w-[85%] md:w-[65%] lg:w-[max(50%,calc(25rem+20vw))] px-[calc(1.7rem+1.7vw)] py-[calc(1.3rem+1.3vw)] rounded-[40px] bg-white shadow-2xl cursor-pointer relative hover:bg-whiteSmoke mt-[calc(.6rem+.6vw)] duration-100;
+  }
+  .question .showCase{
+    @apply text-[clamp(1.3rem,1.6vw,3.5rem)] capitalize;
+  }
+  .question .detail{
+    @apply text-[clamp(.95rem,1.1vw,2.5rem)] max-h-0 overflow-hidden duration-500;
+  }
+  .question .plus{
+    @apply w-[calc(.8rem+1vw)] relative ml-[calc(1rem+1vw)];
+  }
+  .question .plus div{
+    @apply absolute w-full h-[calc(.1rem+.05vw)] bg-black;
+  }
 
+
+}
+.smooth {
+  transition: all 1s ease-in-out;
 }
 nav {
   transition: opacity 0.3s ease-in-out;
@@ -84,11 +108,6 @@ nav ul.show {
   top: 0;
 }
 
-/* .hero-bg {
-  background: url("./src/images/cleaning-instruments.webp") no-repeat center;
-  background-size: 100%;
-  transition: background-size 1s ease-in; 
-} */
 .hero-bg-img {
   position: absolute;
   inset: 0;
@@ -128,15 +147,16 @@ nav ul.show {
 }
 
 .exit {
-  transition: transform 0.2s ease-out;
+  transition: transform 0.4s ease-out;
 }
 .reveal {
-  transition: transform 0.2s ease-out;
+  transition: transform 0.4s ease-out;
   position: absolute;
   top: 0%;
   left: 0%;
   transform: translate(0%, 200%);
 }
+
 nav ul li .exit {
   transition: transform 0.3s ease-out;
 }
@@ -183,6 +203,65 @@ nav ul li .reveal {
 .slide-in-r.visible {
   transform: translateX(0%);
 }
+.slide-up {
+  transform: translateY(20%);
+  transition: all .5s ease;
+}
+.posts .slide-up{
+    transform: translateY(10%);
+  transition: all .3 s ease;
+}
+
+.posts button::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0%;
+  height: 0%;
+  background: #d2f9d5;
+  border-radius:  200% 200% 0% 0%; 
+  transform: translateY(100%) translateX(-50%);
+  transition:  width .4s linear, height .3s linear;
+  
+  z-index: 0; /* sits under text */
+}
+
+
+.posts button:hover::before {
+
+ transform: translateY(0%) translateX(-50%);
+height: 150%;
+width: 150%;
+}
+.slide-up.visible {
+  transform: translateY(0%);
+}
+.slide-out-l {
+  transform: translateX(100%);
+  transition: all .6s ease-in-out;
+}
+.slide-out-r {
+  transform: translateX(-100%);
+  transition: all .6s ease-in-out;
+}
+@media (max-width:900px){
+  .slide-out-l {
+  transform: translateX(50%);
+  transition: all .6s ease-in-out;
+}
+.slide-out-r {
+  transform: translateX(-50%);
+  transition: all .6s ease-in-out;
+}
+}
+.slide-out-l.visible {
+  transform: translateX(0%);
+}
+
+.slide-out-r.visible {
+  transform: translateX(0%);
+}
 
 .flip-over {
   transform: rotateY(90deg);
@@ -200,29 +279,24 @@ nav ul li .reveal {
   opacity: 1;
 }
 
-/* @keyframes wave {
-  0% {
-    transform: translateX(-10%);
-  }
-  33% {
-    transform: translateX(-25%);
-  }
-  67% {
-    transform: translateX(-50%);
-  }
-  100% {
-    transform: translateX(-25%);
-  }
-} */
 @media (prefers-color-scheme: dark) {
   :root {
     color: #213547;
     background-color: #ffffff;
   }
-
-  /* button {
-    background-color: #f9f9f9;
-  } */
 }
 
+.whiteArrow.hovered {
+  animation: hover 1s ease-in-out forwards;
+}
 
+@keyframes hover {
+  0% {
+    left: calc(-2rem - 2vw);
+    bottom: calc(-2rem - 2vw);
+  }
+  100% {
+    left: 30%;
+    bottom: 30%;
+  }
+}
