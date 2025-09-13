@@ -67,12 +67,13 @@ let slideUp = document.querySelectorAll(".slide-up");
 let flipOver = document.querySelectorAll(".flip-over");
 let fadeIn = document.querySelectorAll(".fade-in");
 let trigger = document.querySelectorAll(".wave");
+let line=document.querySelectorAll(".line")
 
 
 
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-        
+
         if (entry.isIntersecting) {
             entry.target.classList.add("visible");
 
@@ -81,15 +82,15 @@ const observer = new IntersectionObserver((entries) => {
                 observer.unobserve(entry.target);
             }, 5000);
         }
-        
-        
+
+
     });
 }, {
-    threshold: 0.15
+    threshold: 0.1
 });
 
 // observe all
-[...slideInL, ...slideInR, ...flipOver, ...fadeIn, ...trigger, ...slideUp, ...slideOutL, ...slideOutR].forEach(el => observer.observe(el));
+[...slideInL, ...slideInR, ...flipOver, ...fadeIn, ...trigger, ...slideUp, ...slideOutL, ...slideOutR, ...line].forEach(el => observer.observe(el));
 
 
 
@@ -282,7 +283,7 @@ hoverDiv.forEach(e => {
         darkArrow.classList.toggle("hovered");
         whiteArrow.classList.toggle("hovered");
     })
-    
+
 })
 
 
@@ -296,3 +297,13 @@ question.forEach(e => {
         detail.classList.toggle("pt-[calc(.8rem+.8rem)]");
     })
 })
+
+let footer = document.querySelector("footer");
+let requestQuote = footer.querySelector(".request-quote");
+function footerMargin() {
+    requestQuote.style.marginTop = `${-(requestQuote.clientHeight / 2)}px`;
+    footer.style.marginTop = `${(requestQuote.clientHeight / 5) * 3}px`;
+}
+
+window.addEventListener("load", footerMargin);
+window.addEventListener("resize", footerMargin);

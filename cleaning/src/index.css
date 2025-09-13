@@ -90,12 +90,21 @@ body {
     @apply text-[clamp(.95rem,1.1vw,2.5rem)] max-h-0 overflow-hidden duration-500;
   }
   .question .plus{
-    @apply w-[calc(.8rem+1vw)] relative ml-[calc(1rem+1vw)];
+    @apply w-[calc(.8rem+1vw)] lg:w-[calc(.8rem+.5vw)] relative ml-[calc(1rem+1vw)];
   }
   .question .plus div{
-    @apply absolute w-full h-[calc(.1rem+.05vw)] bg-black;
+    @apply absolute w-full h-[calc(.1rem+.05vw)] lg:h-[calc(.05rem+.05vw)] bg-black;
+  }
+  footer ul li{
+    @apply text-[clamp(1.3rem,1.6vw,2.6rem)] md:text-[clamp(1.1rem,1.15vw,3.5rem)] py-[calc(.2rem+.1vw)] uppercase font-bold hover:scale-[1.1] duration-200;
+  }
+  footer ul li a{
+    @apply capitalize font-light;
   }
 
+  footer ul{
+    @apply flex items-center w-fit  justify-center flex-col  my-[calc(.9rem+.7vw)];
+  }
 
 }
 .smooth {
@@ -203,9 +212,21 @@ nav ul li .reveal {
 .slide-in-r.visible {
   transform: translateX(0%);
 }
+.line{
+  width: 0;
+  transition: .8s all ease-in-out;
+  animation-delay: 2s;
+  
+}
+.line.visible{
+  width:100%;
+}
 .slide-up {
-  transform: translateY(20%);
+  transform: translateY(37%);
   transition: all .5s ease;
+}
+.cleaning-occation .slide-up{
+    transform: translateY(20%);
 }
 .posts .slide-up{
     transform: translateY(10%);
@@ -299,4 +320,10 @@ width: 150%;
     left: 30%;
     bottom: 30%;
   }
+}
+
+footer .bg-img{
+  background: url("./src/images/blue-instrument.webp")  no-repeat ;
+  background-size: cover;
+  background-position: right; 
 }
