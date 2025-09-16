@@ -46,6 +46,8 @@ li.forEach(e => {
 const bg = document.querySelector(".hero-bg-img");
 let text = document.querySelector(".describe");
 let h1 = document.querySelector(".hero h1");
+
+
 h1.style.transform = " rotateX(-80deg)";
 text.style.transform = "scale(.75)";
 bg.style.transform = "scale(1.5)";
@@ -307,3 +309,6 @@ function footerMargin() {
 
 window.addEventListener("load", footerMargin);
 window.addEventListener("resize", footerMargin);
+
+
+

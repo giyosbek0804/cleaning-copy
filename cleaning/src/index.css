@@ -96,15 +96,17 @@ body {
     @apply absolute w-full h-[calc(.1rem+.05vw)] lg:h-[calc(.05rem+.05vw)] bg-black;
   }
   footer ul li{
-    @apply text-[clamp(1.3rem,1.6vw,2.6rem)] md:text-[clamp(1.1rem,1.15vw,3.5rem)] py-[calc(.2rem+.1vw)] uppercase font-bold hover:scale-[1.1] duration-200;
+    @apply text-[clamp(1.3rem,1.6vw,2.6rem)] md:text-[clamp(1.1rem,1.15vw,3.5rem)] py-[calc(.6rem+.4vw)]  uppercase font-bold hover:scale-[1.1] duration-200 ;
   }
   footer ul li a{
     @apply capitalize font-light;
   }
 
   footer ul{
-    @apply flex items-center w-fit  justify-center flex-col  my-[calc(.9rem+.7vw)];
+    @apply flex items-center w-fit  justify-center flex-col  my-[calc(.9rem+.7vw)] md:my-0 ;
   }
+
+
 
 }
 .smooth {
@@ -287,6 +289,7 @@ width: 150%;
 .flip-over {
   transform: rotateY(90deg);
   transition: all 1s ease;
+
 }
 .flip-over.visible {
   transform: rotateY(0);
@@ -326,4 +329,13 @@ footer .bg-img{
   background: url("./src/images/blue-instrument.webp")  no-repeat ;
   background-size: cover;
   background-position: right; 
+  
+}
+.zoom-img {
+  transition: transform 0.3s ease-out, opacity .5s linear;
+}
+
+
+.corousel div:first-child{
+  margin-left: 0 ;
 }
