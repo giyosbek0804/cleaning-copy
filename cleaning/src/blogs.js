@@ -33,6 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 let slideY = document.querySelectorAll(".slide-y");
+let flipY = document.querySelectorAll(".flip-y");
 let line = document.querySelectorAll(".line");
 let slideSideL = document.querySelectorAll(".slide-side-l");
 let slideSideR = document.querySelectorAll(".slide-side-r");
@@ -58,7 +59,7 @@ const observer = new IntersectionObserver((entries) => {
 });
 
 // observe all
-[...slideY, ...line, ...slideSideL, ...slideSideR].forEach(el => observer.observe(el));
+[...slideY, ...line, ...slideSideL, ...slideSideR, ...flipY].forEach(el => observer.observe(el));
 
 
 // button flip animations
@@ -90,5 +91,18 @@ li.forEach(e => {
     e.addEventListener("mouseleave", () => {
         main.style.transform = "translateY(0px) rotateX(0deg)";
         animate.style.transform = "translateY(80%)";
+    })
+})
+
+
+let question = document.querySelectorAll(".question");
+question.forEach(e => {
+    let rotateMinus = e.querySelector(".rotate");
+    let detail = e.querySelector(".detail");
+    e.addEventListener("click", () => {
+        rotateMinus.style.transform = rotateMinus.style.transform === "rotate(-90deg)" ? "rotate(0deg)" : "rotate(-90deg)";
+        detail.style.maxHeight = detail.style.maxHeight ? null : detail.scrollHeight + "px";
+        // detail.classList.toggle("pt-[calc(.8rem+.2vw)]");
+        e.style.marginBottom= e.style.marginBottom ? null : "calc(1rem + .7vw";
     })
 })
