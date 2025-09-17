@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* @layer{
+    .slide-x-left{
+        @apply translate-x-[100%] duration-200;
+    }
+} */
+ .slide-y{
+    transform: translateY(30%);
+    opacity: 0;
+    transition: transform .7s ease, opacity .5s ease;
+ }
+ .slide-y.visible{
+    transform: translateY(0);
+    opacity: 1;
+ }
+.slide-x-left {
+  transform: translateX(-100%);
+  opacity: 0;
+  transition: transform .7s ease, opacity .5s ease;
+}
+.slide-x-right {
+  transform: translateX(30%);
+  opacity: 0;
+  transition: transform 1s ease-out, opacity .8s ease;
+}
+
+.slide-side-l {
+  transform: translateX(100%);
+  opacity: 0;
+  transition: transform .6s ease, opacity .3s ease;
+}
+.slide-side-r {
+  transform: translateX(-60%);
+  opacity: 0;
+  transition: transform .6s ease, opacity .3s ease;
+}
+.slide-side-l.visible, .slide-side-r.visible {
+  transform: translateX(0%);
+  opacity: 1;
+
+}

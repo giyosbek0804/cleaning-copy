@@ -14,7 +14,7 @@ hamburger.addEventListener("click", () => {
 // img scale and fade in animation js part ; 2nd section
 window.addEventListener("scroll", () => {
     const img = document.querySelector(".zoom-img"); // ✅ class selector
-    if (!img) return; // avoid error if not found
+    if (!img) return; 
 
     const scrollY = window.scrollY;
     const imgPosInfo = img.getBoundingClientRect();
