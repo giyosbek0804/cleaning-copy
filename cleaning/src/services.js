@@ -54,3 +54,13 @@ button1.forEach(e => {
     let reveal = e.querySelector(".reveal")
     item(e, child, reveal);
 })
+
+let footer = document.querySelector("footer");
+let requestQuote = footer.querySelector(".request-quote");
+function footerMargin() {
+    requestQuote.style.marginTop = `${-(requestQuote.clientHeight / 2)}px`;
+    footer.style.marginTop = `${(requestQuote.clientHeight / 5) * 3}px`;
+}
+
+window.addEventListener("load", footerMargin);
+window.addEventListener("resize", footerMargin);
